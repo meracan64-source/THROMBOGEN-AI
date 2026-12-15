@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>THROMBOGEN AI</title>
+<meta name="claude:search" content="THROMBOGEN AI is a French/Arabic prototype for early recognition and follow-up of inherited thrombocytopenias. It has a rule-based risk questionnaire, a platelet lab tracker, gene reference cards with a pedigree builder, a bleeding diary, a warning triage, a prevention plan, a printable hematologist report and a simulated assistant. Burgundy and pink hematology dashboard, similar to a patient-portal health app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fff7f8;--sf:#fff;--ink:#2a0e16;--mut:#7a5560;--bd:#f0d3d9;--pk:#fbe4e8;--bur:#5b0f23;--cr:#c8102e;--ok:#2f7d4f;--wa:#b86e00;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0910;--sf:#2a111a;--ink:#fbe9ed;--mut:#c9a0ac;--bd:#4a2230;--pk:#3a1722;--bur:#e0a0b0;--cr:#ff5a73;--ok:#6fcf97;--wa:#f2b24c}}
+:root[data-theme="dark"]{--bg:#1b0910;--sf:#2a111a;--ink:#fbe9ed;--mut:#c9a0ac;--bd:#4a2230;--pk:#3a1722;--bur:#e0a0b0;--cr:#ff5a73;--ok:#6fcf97;--wa:#f2b24c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,"Segoe UI",Tahoma,sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0 0 .4em;line-height:1.2;color:var(--bur)}
+h2{font-size:1.45rem}h3{font-size:1.1rem}
+header{background:var(--bur);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+header b{font:700 1.25rem Fraunces,Georgia,serif;letter-spacing:.02em}
+header small{display:block;opacity:.8;font-size:.72rem}
+.hb button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:6px 10px;margin-inline-start:6px;cursor:pointer}
+.disc{background:var(--pk);border-bottom:1px solid var(--bd);font-size:.8rem;padding:8px 16px;color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+.lead{border-inline-start:4px solid var(--cr);border-radius:4px 14px 14px 4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--bd);display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1 0 66px;background:none;border:0;color:var(--mut);font:500 .68rem "Public Sans",sans-serif;padding:6px 2px;cursor:pointer;border-radius:10px}
+nav button svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--cr);background:var(--pk)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+.btn{background:var(--cr);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 .9rem "Public Sans",sans-serif;cursor:pointer}
+.btn.alt{background:var(--pk);color:var(--bur)}
+label{display:block;font-size:.82rem;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd)}
+.q select{width:112px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:start;padding:6px 4px;border-bottom:1px solid var(--bd)}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.75rem;font-weight:600}
+.t0{background:#e3f4ea;color:#1f6b3f}.t1{background:#fff0d6;color:#8a5200}.t2{background:#ffe0d6;color:#a32500}.t3{background:var(--cr);color:#fff}
+.lvl{border-radius:12px;padding:12px;margin:10px 0;font-weight:500}
+.l0{background:#e3f4ea;color:#17482b}.l1{background:#fff0d6;color:#6b4200}.l2{background:#ffe0d6;color:#7d1c00}.l3{background:var(--cr);color:#fff}
+details{border-bottom:1px solid var(--bd);padding:8px 0}summary{cursor:pointer;font-weight:600;color:var(--bur)}
+details p,details li{margin:.4em 0}
+ul{padding-inline-start:20px;margin:.3em 0}
+.sim{font-size:.72rem;background:var(--pk);border:1px dashed var(--cr);border-radius:6px;padding:1px 6px;color:var(--cr)}
+.chat{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.m{padding:9px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap}
+.m.u{background:var(--bur);color:#fff;align-self:flex-end}.m.a{background:var(--pk);color:var(--ink)}
+.m.e{background:var(--cr);color:#fff}
+.chips button{margin:3px 3px 0 0;font-size:.78rem}
+svg text{font-family:"Public Sans",sans-serif}
+.hero-n{font:700 2.4rem Fraunces,Georgia,serif;color:var(--cr);line-height:1}
+@media print{header,nav,.disc,.noprint{display:none!important}body{background:#fff;color:#000;padding:0}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:no-preference){main>section{animation:in .25s ease}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header><div><b>THROMBOGEN AI</b><small id="sub"></small></div><div class="hb"><button id="lg" aria-label="Langue / اللغة">AR</button><button id="th" aria-label="Thème">◐</button></div></header>
+<div class="disc" id="disc"></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let lang="fr",tab="home";
+const L=(f,a)=>lang==="ar"&&a?a:f;
+let S={risk:{},labs:[],ped:[],sym:[],appt:[],gt:"none",chat:[]};
+try{const r=localStorage.getItem("thromb");if(r)S=Object.assign(S,JSON.parse(r));lang=localStorage.getItem("thlang")||"fr"}catch(e){}
+const save=()=>{try{localStorage.setItem("thromb",JSON.stringify(S));localStorage.setItem("thlang",lang)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const ic={home:"M3 11l9-8 9 8M5 10v10h14V10",risk:"M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z",lab:"M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3",gene:"M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12M8 7h8M8 17h8",sym:"M3 12h4l3-8 4 16 3-8h4",prev:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",warn:"M12 3l10 18H2zM12 10v5M12 18v.5",bot:"M5 8h14v10H5zM12 4v4M9 13h.5M14.5 13h.5",rep:"M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"};
+const TABS=[["home","Accueil","الرئيسية"],["risk","Risque","الخطر"],["lab","Analyses","التحاليل"],["gene","Gènes","الجينات"],["sym","Suivi","المتابعة"],["prev","Prévention","الوقاية"],["warn","Alertes","التنبيهات"],["bot","Assistant","المساعد"],["rep","Rapport","التقرير"]];
+
+/* ---- Risk questionnaire ---- */
+const Q=[
+["lowplt","Numération plaquettaire basse déjà documentée","انخفاض موثق في الصفائح الدموية",2],
+["famlow","Thrombopénie chez un parent","نقص الصفائح لدى أحد الأقارب",2],
+["fambleed","Saignements inexpliqués dans la famille","نزيف غير مفسر في العائلة",2],
+["nose","Saignements de nez récurrents","رعاف متكرر",1],
+["bruise","Ecchymoses fréquentes","كدمات متكررة",1],
+["petech","Pétéchies (petits points rouges cutanés)","نمشات (نقاط حمراء جلدية)",1],
+["gum","Saignements des gencives","نزف اللثة",1],
+["mens","Règles abondantes","غزارة الطمث",1],
+["abn","Bilans sanguins antérieurs anormaux (ex. grandes plaquettes)","تحاليل دم سابقة غير طبيعية",1],
+["hear","Surdité ou baisse de l’audition précoce","صمم أو ضعف سمع مبكر",2],
+["kid","Atteinte rénale (protéines/sang dans les urines)","اضطراب كلوي",2],
+["skel","Anomalie squelettique, cataracte ou autre signe associé","شذوذ هيكلي أو ساد أو علامات أخرى",1]];
+function riskView(){
+ const a=S.risk,yes=Q.filter(q=>a[q[0]]==="y"),unk=Q.filter(q=>!a[q[0]]||a[q[0]]==="u");
+ const sc=yes.reduce((s,q)=>s+q[3],0);
+ const lv=sc>=7?[2,L("Nombreux indicateurs","مؤشرات كثيرة")]:sc>=3?[1,L("Indicateurs modérés","مؤشرات متوسطة")]:[0,L("Peu d’indicateurs","مؤشرات قليلة")];
+ const has=id=>a[id]==="y",steps=[];
+ steps.push(L("Contrôler la numération plaquettaire sur tube non-EDTA (citrate) si une pseudo-thrombopénie est suspectée, avec frottis sanguin lu par un biologiste.","إعادة تعداد الصفائح مع فحص لطاخة الدم."));
+ if(has("lowplt")||has("famlow")||has("abn"))steps.push(L("Consulter un hématologue pour une évaluation des thrombopénies constitutionnelles.","استشارة طبيب أمراض الدم."));
+ if(has("famlow")||has("fambleed")||yes.length>=4)steps.push(L("Discuter d’une consultation de conseil génétique (panel de gènes plaquettaires) avec le spécialiste.","مناقشة الاستشارة الوراثية مع الطبيب."));
+ if(has("mens"))steps.push(L("Parler des règles abondantes à un médecin (carence en fer possible).","مناقشة غزارة الطمث مع الطبيب."));
+ const sup=[];
+ if(has("lowplt")&&has("famlow"))sup.push(L("Thrombopénie personnelle ET familiale : argument en faveur d’une origine héréditaire.","نقص صفائح شخصي وعائلي."));
+ if((has("hear")||has("kid"))&&(has("lowplt")||has("famlow")))sup.push(L("Surdité/atteinte rénale associée à une thrombopénie : peut orienter vers certains syndromes liés à MYH9 (à confirmer).","صمم/كلى مع نقص صفائح قد يوجه نحو MYH9."));
+ if(has("fambleed")&&!has("famlow"))sup.push(L("Saignements familiaux sans numération connue : un trouble de la fonction plaquettaire est possible.","نزيف عائلي دون تعداد معروف."));
+ return `<h2>${L("Évaluation précoce du risque","التقييم المبكر للخطر")}</h2>
+ <div class="card lead"><small>${L("Règles transparentes et additives, non validées cliniquement. Ce n’est pas une probabilité ni un diagnostic.","قواعد شفافة غير معتمدة سريريا. ليست احتمالا ولا تشخيصا.")}</small></div>
+ <div class="card">${Q.map(q=>`<div class="q"><span>${L(q[1],q[2])}</span><select data-risk="${q[0]}" aria-label="${esc(q[1])}">${[["u","Inconnu","غير معروف"],["y","Oui","نعم"],["n","Non","لا"]].map(o=>`<option value="${o[0]}"${(a[q[0]]||"u")===o[0]?" selected":""}>${L(o[1],o[2])}</option>`).join("")}</select></div>`).join("")}</div>
+ <div class="card"><h3>${L("Résultat explicable","النتيجة")}</h3><div class="lvl l${lv[0]}">${lv[1]} (${yes.length}/${Q.length}, ${L("score","النقاط")} ${sc})</div>
+ <b>${L("Indicateurs relevés","المؤشرات")}</b><ul>${yes.map(q=>`<li>${L(q[1],q[2])} (+${q[3]})</li>`).join("")||`<li>${L("Aucun","لا شيء")}</li>`}</ul>
+ <b>${L("Éléments en faveur d’une exploration","عناصر داعمة")}</b><ul>${sup.map(s=>`<li>${s}</li>`).join("")||`<li>${L("Pas assez d’éléments combinés","لا شيء")}</li>`}</ul>
+ <b>${L("Informations manquantes","معلومات ناقصة")}</b><ul>${unk.map(q=>`<li>${L(q[1],q[2])}</li>`).join("")||`<li>${L("Aucune","لا شيء")}</li>`}</ul>
+ <b>${L("Prochaines étapes suggérées","الخطوات المقترحة")}</b><ul>${steps.map(s=>`<li>${s}</li>`).join("")}</ul></div>`}
+
+/* ---- Labs ---- */
+const SM=["—","Frottis normal","Macroplaquettes","Plaquettes géantes","Plaquettes grises","Inclusions leucocytaires (type Döhle)","Amas plaquettaires"];
+function labFlags(l,prev){
+ const f=[],p=+l.plt,m=+l.mpv;
+ if(p<150)f.push([p<20?3:p<50?2:1,L(`PLT ${p} G/L : thrombopénie`,`صفائح ${p}: نقص`)]);
+ if(m>12)f.push([1,L(`VPM ${m} fL : grandes plaquettes (macrothrombocytes)`,`حجم صفائح كبير`)]);
+ if(m&&m<7)f.push([1,L(`VPM ${m} fL : petites plaquettes`,`صفائح صغيرة`)]);
+ if(l.sm==="Amas plaquettaires")f.push([1,L("Amas : possible pseudo-thrombopénie à l’EDTA ; recontrôler sur citrate avant toute conclusion.","تكتل: ربما نقص كاذب.")]);
+ if(["Macroplaquettes","Plaquettes géantes","Plaquettes grises","Inclusions leucocytaires (type Döhle)"].includes(l.sm))f.push([1,L("Morphologie notable : à discuter avec un hématologue.","شكل ملحوظ.")]);
+ if(prev&&prev.plt&&p<prev.plt*.7)f.push([2,L("Baisse >30 % par rapport au dernier contrôle.","انخفاض أكثر من 30٪.")]);
+ return f}
+function labChart(){
+ const d=[...S.labs].sort((a,b)=>a.d>b.d?1:-1);if(d.length<2)return`<p><small>${L("Ajoutez au moins 2 résultats pour voir la courbe.","أضف نتيجتين.")}</small></p>`;
+ const W=340,H=150,mx=Math.max(200,...d.map(x=>+x.plt)),X=i=>30+i*(W-45)/(d.length-1),Y=v=>H-20-v/mx*(H-35);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="PLT"><line x1="30" x2="${W-10}" y1="${Y(150)}" y2="${Y(150)}" stroke="var(--cr)" stroke-dasharray="4 3"/><text x="32" y="${Y(150)-4}" font-size="9" fill="var(--cr)">150</text>
+ <polyline fill="none" stroke="var(--bur)" stroke-width="2.5" points="${d.map((x,i)=>X(i)+","+Y(+x.plt)).join(" ")}"/>${d.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(+x.plt)}" r="4" fill="${+x.plt<150?"var(--cr)":"var(--bur)"}"/><text x="${X(i)}" y="${Y(+x.plt)-8}" font-size="9" text-anchor="middle" fill="var(--ink)">${x.plt}</text>`).join("")}</svg>`}
+function labView(){
+ const d=[...S.labs].sort((a,b)=>a.d>b.d?1:-1);
+ return `<h2>${L("Analyseur de bilans","محلل التحاليل")}</h2>
+ <div class="card"><small>${L("Saisie manuelle uniquement : l’extraction automatique de PDF n’est pas incluse dans ce prototype, aucune valeur n’est inventée.","إدخال يدوي فقط؛ استخراج PDF غير متوفر ولا تُخترع قيم.")}</small>
+ <div class="row"><div><label>Date</label><input type="date" id="ld" value="${today()}"></div><div><label>PLT (G/L)</label><input type="number" id="lp" min="0" inputmode="decimal"></div>
+ <div><label>VPM / MPV (fL)</label><input type="number" id="lm" step=".1" inputmode="decimal"></div><div><label>Hb (g/dL)</label><input type="number" id="lh" step=".1" inputmode="decimal"></div>
+ <div><label>GB / WBC (G/L)</label><input type="number" id="lw" step=".1" inputmode="decimal"></div><div><label>${L("Frottis","اللطاخة")}</label><select id="ls">${SM.map(s=>`<option>${s}</option>`).join("")}</select></div></div>
+ <p><button class="btn" data-act="addlab">${L("Ajouter le résultat","إضافة")}</button></p></div>
+ <div class="card"><h3>${L("Évolution des plaquettes","تطور الصفائح")}</h3>${labChart()}</div>
+ ${d.slice().reverse().map((l,i,arr)=>{const prev=arr[i+1],fl=labFlags(l,prev);return `<div class="card"><b>${l.d}</b> · PLT ${l.plt} · VPM ${l.mpv||"—"} · Hb ${l.hb||"—"} · GB ${l.wbc||"—"} · ${esc(l.sm)} <button class="btn alt" data-act="dellab" data-id="${l.id}" aria-label="Supprimer">✕</button>
+ <ul>${fl.map(f=>`<li>${f[1]}</li>`).join("")||`<li>${L("Aucune anomalie signalée par les règles.","لا شذوذ.")}</li>`}</ul></div>`}).join("")}
+ <div class="card"><h3>${L("Comprendre taille et morphologie","فهم الحجم والشكل")}</h3><ul>
+ <li>${L("VPM élevé + thrombopénie : macrothrombopénies (ex. MYH9, GP1BB).","حجم كبير مع نقص: MYH9 / GP1BB.")}</li><li>${L("VPM normal + thrombopénie + antécédents hématologiques familiaux : RUNX1 à discuter.","حجم طبيعي: RUNX1.")}</li><li>${L("Plaquettes grises, pâles au frottis : syndrome des plaquettes grises (NBEAL2).","صفائح رمادية: NBEAL2.")}</li><li>${L("Un résultat isolé ne permet jamais de poser un diagnostic.","نتيجة واحدة لا تكفي للتشخيص.")}</li></ul></div>`}
+
+/* ---- Genes ---- */
+const G=[
+["GP1BB","Syndrome de Bernard-Soulier (récessif typique ; formes hétérozygotes macrothrombopéniques décrites)","Sous-unité β du complexe GPIb-IX-V","Défaut du complexe récepteur du facteur von Willebrand : adhésion plaquettaire altérée et plaquettes géantes.","Saignements muqueux, épistaxis, ecchymoses, règles abondantes.","Thrombopénie, grandes plaquettes, agrégation à la ristocétine absente non corrigée par du plasma, expression GPIb en cytométrie.","Panel NGS plaquettaire ; vérifier la région 22q11 (GP1BB y est localisé)."],
+["MYH9","Maladies liées à MYH9 (May-Hegglin, Sebastian, Fechtner, Epstein) ; autosomique dominant","Chaîne lourde de la myosine non musculaire IIA","Mutations perturbant le cytosquelette des mégacaryocytes et la production de plaquettes.","Saignements généralement modérés ; surdité neurosensorielle, atteinte rénale, cataracte possibles, parfois tardives.","Macrothrombopénie, inclusions de type Döhle dans les neutrophiles, immunofluorescence de MYH9 sur frottis.","Séquençage MYH9 ou panel ; suivi audition et rein."],
+["RUNX1","Prédisposition familiale aux leucémies myéloïdes (FPD/AML) ; autosomique dominant","Facteur de transcription RUNX1 (CBFα)","Haploinsuffisance perturbant la différenciation des mégacaryocytes et la fonction plaquettaire.","Saignements légers à modérés ; risque accru de syndrome myélodysplasique/leucémie aiguë.","Thrombopénie avec VPM souvent normal, défauts de sécrétion plaquettaire.","Panel NGS + conseil génétique ; important avant un don de moelle familial."],
+["NBEAL2","Syndrome des plaquettes grises ; autosomique récessif","Protéine NBEAL2","Défaut de formation des granules alpha plaquettaires.","Saignements légers à modérés, myélofibrose, splénomégalie possible.","Plaquettes grandes et pâles au frottis, thrombopénie modérée, absence de granules alpha en microscopie.","Séquençage NBEAL2 ou panel."],
+["MPL","Thrombopénie amégacaryocytaire congénitale (perte de fonction biallélique) ; gain de fonction : thrombocytose héréditaire","Récepteur de la thrombopoïétine (TPO)","Signalisation TPO altérée : peu de mégacaryocytes, avec risque d’aplasie médullaire.","Saignements précoces (nouveau-né), puis aplasie médullaire possible.","Thrombopénie sévère, mégacaryocytes absents ou rares, TPO sérique élevée.","Séquençage MPL ; prise en charge en centre expert."]];
+const FL=["Fonction","Protéine","Mécanisme","Manifestations","Biologie","Test génétique"];
+const rel={gp:0,par:1,unc:1,self:2,sib:2,part:2,chi:3};
+const RL={gp:"Grand-parent",par:"Parent",unc:"Oncle/tante",self:"Moi",sib:"Frère/sœur",part:"Conjoint(e)",chi:"Enfant"};
+const ST={a:"Atteint (lab. confirmé)",s:"Suspecté",n:"Non atteint",u:"Inconnu"};
+function pedSvg(){
+ const g=[[],[],[],[]];S.ped.forEach(p=>g[rel[p.r]].push(p));const W=340,H=380;let o="";
+ g.forEach((row,gi)=>{const y=50+gi*95;o+=`<text x="4" y="${y+4}" font-size="10" fill="var(--mut)">G${gi+1}</text>`;
+ row.forEach((p,i)=>{const x=50+(i+.5)*(W-60)/Math.max(row.length,1);
+ const fill=p.s==="a"?"var(--bur)":p.s==="s"?"var(--pk)":p.s==="u"?"#bbb":"var(--sf)",stk=p.s==="s"?"var(--cr)":"var(--bur)";
+ const sh=p.x==="M"?`<rect x="${x-16}" y="${y-16}" width="32" height="32" fill="${fill}" stroke="${stk}" stroke-width="2.5" ${p.s==="s"?'stroke-dasharray="4 2"':""}/>`:`<circle cx="${x}" cy="${y}" r="17" fill="${fill}" stroke="${stk}" stroke-width="2.5" ${p.s==="s"?'stroke-dasharray="4 2"':""}/>`;
+ o+=sh+(p.c?`<circle cx="${x}" cy="${y}" r="22" fill="none" stroke="var(--cr)" stroke-width="1.5"/>`:"")+(p.r==="self"?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="${p.s==="a"?"#fff":"var(--ink)"}">★</text>`:"")+`<text x="${x}" y="${y+36}" text-anchor="middle" font-size="9.5" fill="var(--ink)">${esc(p.n.slice(0,12))}</text>`})});
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pedigree">${o}</svg>`}
+function pedPattern(){
+ const af=S.ped.filter(p=>p.s==="a"||p.s==="s");if(!S.ped.length)return L("Ajoutez des membres.","أضف أفرادا.");
+ const gens=new Set(af.map(p=>rel[p.r])),sx=new Set(af.map(p=>p.x)),conf=S.ped.some(p=>p.c);
+ let t=af.length<2?L("Pas assez de membres atteints pour suggérer un schéma.","غير كاف."):gens.size>=2&&sx.size===2?L("Atteints sur plusieurs générations, dans les deux sexes : schéma compatible avec une transmission autosomique dominante (MYH9, RUNX1 par ex.). Hypothèse seulement.","نمط متوافق مع الوراثة السائدة (فرضية)."):gens.size===1?L("Atteints dans une seule génération (fratrie) : transmission récessive possible (NBEAL2, GP1BB, MPL par ex.), ou cause non génétique. Hypothèse seulement.","جيل واحد: وراثة متنحية ممكنة (فرضية)."):L("Schéma non conclusif.","غير حاسم.");
+ return t+" <b>"+(conf?L("Au moins un membre a une confirmation génétique déclarée.","هناك تأكيد وراثي معلن."):L("Aucune confirmation génétique : transmission suspectée, non confirmée.","لا تأكيد وراثي."))+"</b>"}
+function geneView(){
+ return `<h2>${L("Module génétique","الوحدة الوراثية")}</h2>
+ <div class="card">${G.map(g=>`<details><summary>${g[0]}</summary><p><b>${L("Maladie","المرض")}:</b> ${g[1]}</p>${FL.map((f,i)=>`<p><b>${f}:</b> ${g[i+2]}</p>`).join("")}</details>`).join("")}<small>${L("Texte éducatif synthétique (contenu en français) ; ne remplace pas la lecture du rapport génétique par un spécialiste.","")}</small></div>
+ <div class="card"><h3>${L("Statut du test génétique","حالة الاختبار الوراثي")}</h3><select data-gt>${[["none","Jamais discuté"],["disc","À discuter avec un médecin"],["wait","Test en cours"],["neg","Résultat reçu : aucune variante retrouvée"],["pos","Résultat reçu : variante rapportée par le laboratoire"]].map(o=>`<option value="${o[0]}"${S.gt===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></div>
+ <div class="card"><h3>${L("Arbre généalogique","شجرة العائلة")}</h3>
+ <div class="row"><div><label>${L("Prénom","الاسم")}</label><input id="pn" maxlength="14"></div><div><label>${L("Lien","القرابة")}</label><select id="pr">${Object.entries(RL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+ <div><label>${L("Sexe","الجنس")}</label><select id="px"><option value="F">♀</option><option value="M">♂</option></select></div><div><label>${L("Statut","الحالة")}</label><select id="ps">${Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div></div>
+ <label><input type="checkbox" id="pc" style="width:auto"> ${L("Variante confirmée par un test génétique","متغير مؤكد وراثيا")}</label>
+ <p><button class="btn" data-act="addped">${L("Ajouter","إضافة")}</button></p>${pedSvg()}
+ <small>${L("Plein = atteint · pointillé rose = suspecté · double contour = génétiquement confirmé · schéma simplifié sans liens de parenté.","")}</small>
+ <p>${pedPattern()}</p>${S.ped.map((p,i)=>`<div class="q"><span>${esc(p.n)} · ${RL[p.r]} · ${ST[p.s]}${p.c?" ✔gén.":""}</span><button class="btn alt" data-act="delped" data-i="${i}">✕</button></div>`).join("")}</div>`}
+
+/* ---- Symptoms ---- */
+const SY=[["nose","Saignement de nez","رعاف",1],["bruise","Ecchymose","كدمة",1],["petech","Pétéchies","نمشات",1],["gum","Gencives","لثة",1],["mens","Règles abondantes","طمث غزير",1],["other","Autre saignement","نزف آخر",1],["fat","Fatigue (non spécifique)","تعب",0]];
+function symStats(){
+ const b=S.sym.filter(s=>s.t!=="fat"),now=Date.now(),D=864e5;
+ const inR=(s,a,z)=>{const age=(now-new Date(s.d))/D;return age>=a&&age<z};
+ const c30=b.filter(s=>inR(s,0,30)).length,p30=b.filter(s=>inR(s,30,60)).length;
+ const wk=[...Array(8)].map((_,i)=>b.filter(s=>inR(s,(7-i)*7,(8-i)*7)).length);
+ return{c30,p30,wk,worse:c30>=3&&c30>=p30*1.5}}
+function symView(){
+ const st=symStats(),m=Math.max(3,...st.wk);
+ const bars=st.wk.map((v,i)=>`<rect x="${14+i*40}" y="${100-v/m*85}" width="28" height="${v/m*85}" rx="4" fill="var(--cr)"/><text x="${28+i*40}" y="${96-v/m*85}" font-size="10" text-anchor="middle" fill="var(--ink)">${v}</text><text x="${28+i*40}" y="114" font-size="9" text-anchor="middle" fill="var(--mut)">S-${7-i}</text>`).join("");
+ return `<h2>${L("Suivi des symptômes","متابعة الأعراض")}</h2>
+ ${st.worse?`<div class="lvl l2">${L(`Alerte : ${st.c30} épisodes sur 30 jours contre ${st.p30} les 30 jours précédents. Contactez votre médecin ou hématologue.`,`تنبيه: زيادة في النزف. اتصل بطبيبك.`)}</div>`:""}
+ <div class="card"><div class="row"><div><label>Date</label><input type="date" id="sd" value="${today()}"></div><div><label>${L("Type","النوع")}</label><select id="st">${SY.map(s=>`<option value="${s[0]}">${L(s[1],s[2])}</option>`).join("")}</select></div>
+ <div><label>${L("Intensité","الشدة")}</label><select id="sv"><option value="1">${L("Légère","خفيف")}</option><option value="2">${L("Modérée","متوسط")}</option><option value="3">${L("Importante","شديد")}</option></select></div><div><label>${L("Note","ملاحظة")}</label><input id="sn" maxlength="60"></div></div>
+ <p><button class="btn" data-act="addsym">${L("Enregistrer l’épisode","تسجيل")}</button></p><small>${L("La fatigue est enregistrée mais n’est jamais interprétée comme un signe de thrombopénie.","التعب لا يعد دليلا على نقص الصفائح.")}</small></div>
+ <div class="card"><h3>${L("Épisodes hémorragiques par semaine (8 dernières)","نوبات النزف أسبوعيا")}</h3><svg viewBox="0 0 340 122">${bars}</svg><p><small>${st.c30} / 30 ${L("jours","يوما")}</small></p></div>
+ <div class="card"><h3>${L("Rendez-vous et rappels","المواعيد")}</h3><div class="row"><input type="date" id="ad"><input id="at" placeholder="${L("Hématologue, bilan…","")}" maxlength="50"></div><p><button class="btn alt" data-act="addappt">${L("Ajouter","إضافة")}</button></p>
+ ${[...S.appt].sort((a,b)=>a.d>b.d?1:-1).map((a,i)=>`<div class="q"><span>${a.d} · ${esc(a.t)}${a.d<today()?"":" ⏰"}</span><button class="btn alt" data-act="delappt" data-id="${a.id}">✕</button></div>`).join("")}</div>
+ ${[...S.sym].sort((a,b)=>a.d<b.d?1:-1).slice(0,15).map(s=>`<div class="q"><span>${s.d} · ${L(SY.find(x=>x[0]===s.t)[1],SY.find(x=>x[0]===s.t)[2])} · ${"●".repeat(s.v)} ${esc(s.n||"")}</span><button class="btn alt" data-act="delsym" data-id="${s.id}">✕</button></div>`).join("")}`}
+
+/* ---- Prevention ---- */
+const PV=[
+["Hygiène bucco-dentaire","Brosse souple, brossage doux 2 fois par jour, fil dentaire délicat, détartrage régulier : la gingivite aggrave les saignements. Prévenez toujours le dentiste de votre trouble."],
+["Prévention des blessures","Casque et protections pour vélo/trottinette/sports ; chaussures stables ; éviter les objets coupants sans gants ; rasoir électrique plutôt que lame."],
+["Activités plus sûres","Natation, marche, vélo (avec casque) sont en général mieux tolérés ; les sports de contact et de choc sont à discuter avec l’hématologue selon votre numération."],
+["Avant soins dentaires ou chirurgie","Informez l’équipe à l’avance et apportez votre rapport. Le plan d’hémostase (antifibrinolytiques, desmopressine, transfusion de plaquettes…) est décidé par un médecin : ne vous auto-traitez pas."],
+["Médicaments à risque","Aspirine, AINS (ibuprofène, kétoprofène…) et certains anticoagulants/antiplaquettaires peuvent aggraver les saignements. Ne modifiez ni n’arrêtez aucun traitement prescrit sans avis médical ; demandez à votre pharmacien."],
+["Règles abondantes","Notez la durée, le nombre de protections/heure, les caillots. Des règles qui perturbent la vie quotidienne ou entraînent fatigue/pâleur méritent une consultation (carence en fer possible). Les options relèvent d’un médecin."],
+["Quand contacter l’hématologue","Saignements plus fréquents, ecchymoses sans cause, nouvelle baisse des plaquettes, projet de chirurgie, grossesse, nouveau médicament."],
+["Quand appeler les urgences","Voir l’onglet Alertes : saignement qui ne s’arrête pas, sang dans les vomissements ou selles, traumatisme crânien avec symptômes."]];
+function prevView(){
+ const m=S.risk.mens==="y",h=S.risk.hear==="y"||S.risk.kid==="y";
+ return `<h2>${L("Mon plan de prévention des saignements","خطتي للوقاية من النزف")}</h2><div class="card lead"><small>${L("Information éducative. Aucune prescription, aucun dosage, aucun arrêt de traitement.","معلومات تثقيفية فقط.")}</small></div>
+ <div class="card">${m?`<p class="tag t1">${L("Personnalisé : règles abondantes déclarées","مخصص")}</p>`:""}${h?`<p class="tag t1">${L("Personnalisé : audition/rein signalés, suivi spécialisé conseillé","مخصص")}</p>`:""}
+ ${PV.map((p,i)=>`<details${(m&&i===5)?" open":""}><summary>${p[0]}</summary><p>${p[1]}</p></details>`).join("")}</div>`}
+
+/* ---- Warnings ---- */
+const W=[
+[3,"Sang dans les vomissements ou selles noires/sanglantes","دم في القيء أو براز أسود/دموي"],
+[3,"Traumatisme crânien avec maux de tête intenses, vomissements, somnolence, confusion ou déficit neurologique","رض في الرأس مع أعراض عصبية"],
+[3,"Saignement abondant qui ne s’arrête pas après 10-15 min de compression","نزيف غزير لا يتوقف بعد 10-15 دقيقة ضغط"],
+[3,"Difficultés à respirer ou malaise avec saignement","ضيق تنفس أو إغماء مع نزيف"],
+[2,"Apparition brutale de nombreuses pétéchies ou ecchymoses étendues","نمشات أو كدمات واسعة مفاجئة"],
+[2,"Sang dans les urines","دم في البول"],
+[2,"Règles très abondantes (protection saturée en moins d’1 h) ou pâleur/essoufflement","طمث غزير جدا"],
+[2,"Saignement de nez ou de gencives de plus de 20 min","رعاف أو نزف لثة أكثر من 20 دقيقة"],
+[1,"Saignements de nez ou ecchymoses plus fréquents qu’avant","زيادة النزف مقارنة بالسابق"],
+[1,"Chirurgie, soin dentaire, grossesse ou nouveau médicament prévu","عملية أو علاج أسنان أو حمل مخطط"]];
+const LV=[[0,"Suivi de routine","متابعة روتينية"],[1,"Consultation médicale recommandée : contactez votre médecin/hématologue.","يوصى باستشارة طبية"],[2,"Évaluation médicale urgente : le jour même (urgences ou médecin).","تقييم طبي عاجل"],[3,"URGENCE : appelez immédiatement le numéro d’urgence local (15/112 en France, 112 en UE).","طوارئ: اتصل فورا برقم الطوارئ المحلي"]];
+function warnView(){
+ const w=window.WS||{};const mx=Math.max(0,...W.map((x,i)=>w[i]?x[0]:0));const lv=LV[mx];
+ return `<h2>${L("Système d’alerte","نظام التنبيه")}</h2><div class="card">${W.map((x,i)=>`<label class="q" style="margin:0;color:var(--ink)"><span>${L(x[1],x[2])} <span class="tag t${x[0]}">${["","consult.","urgent","urgence"][x[0]]}</span></span><input type="checkbox" style="width:22px;flex:none" data-w="${i}"${w[i]?" checked":""}></label>`).join("")}</div>
+ <div class="lvl l${mx}" role="status"><b>${L(lv[1],lv[2])}</b></div><small>${L("Cet outil ne remplace pas un avis médical. En cas de doute, demandez de l’aide.","")}</small>`}
+
+/* ---- Assistant (simulated) ---- */
+const KB=[
+[/mynd|myh9|may-hegglin|fechtner/i,"MYH9 code la chaîne lourde de la myosine IIA. Ses mutations donnent une macrothrombopénie, souvent avec inclusions de type Döhle dans les globules blancs, et peuvent s’accompagner de surdité, d’atteinte rénale ou de cataracte. Transmission autosomique dominante."],
+[/runx1/i,"RUNX1 est un facteur de transcription essentiel à la mégacaryopoïèse. Ses variants causent une thrombopénie familiale avec risque accru de syndrome myélodysplasique ou de leucémie : un suivi hématologique régulier est donc important."],
+[/gp1bb|bernard|soulier/i,"GP1BB code une sous-unité du récepteur GPIb-IX-V (lié au facteur von Willebrand). Le syndrome de Bernard-Soulier associe saignements muqueux et grandes plaquettes."],
+[/nbeal2|grises?|gray|grey/i,"NBEAL2 est impliqué dans la formation des granules alpha. Son déficit cause le syndrome des plaquettes grises : plaquettes grandes et pâles au frottis, thrombopénie modérée, parfois fibrose de la moelle."],
+[/\bmpl\b|thrombopoi/i,"MPL code le récepteur de la thrombopoïétine. Une perte de fonction biallélique donne une thrombopénie amégacaryocytaire congénitale, avec risque d’aplasie médullaire ; un gain de fonction donne l’inverse (excès de plaquettes)."],
+[/vpm|mpv|volume plaquettaire|taille/i,"Le VPM mesure la taille moyenne des plaquettes. Un VPM élevé avec thrombopénie évoque une macrothrombopénie, mais seul un spécialiste peut l’interpréter avec le frottis et le contexte."],
+[/test g[ée]n[ée]tique|panel|ngs|s[ée]quen/i,"Un test génétique (souvent un panel de gènes plaquettaires) cherche des variants pouvant expliquer la thrombopénie. Il est précédé et suivi d’un conseil génétique ; un résultat négatif n’exclut pas toujours une origine génétique."],
+[/aspirine|ains|ibuprof|m[ée]dicament/i,"L’aspirine et les AINS altèrent la fonction plaquettaire et peuvent aggraver les saignements. Ne modifiez pas un traitement sans avis médical ; demandez conseil à votre médecin ou pharmacien."],
+[/dentiste|dentaire|chirurgie|op[ée]ration/i,"Avant un acte dentaire ou chirurgical, prévenez l’équipe à l’avance. Le plan d’hémostase est décidé par le médecin ; ne vous auto-traitez pas."],
+[/r[èe]gles|menstru/i,"Des règles abondantes sont fréquentes dans les troubles plaquettaires. Notez-les dans l’onglet Suivi et parlez-en à un médecin ; des options existent mais relèvent du médecin."],
+[/question|rendez-vous|consultation|pr[ée]parer/i,"Questions utiles pour l’hématologue : Ma numération est-elle stable ? Faut-il un frottis ou un test génétique ? Mes proches doivent-ils être testés ? Quels médicaments éviter ? Que faire avant une chirurgie ou une grossesse ?"],
+[/plaquette|thrombop/i,"Les thrombopénies héréditaires sont des baisses durables du nombre de plaquettes liées à des variants génétiques (MYH9, RUNX1, GP1BB, NBEAL2, MPL…). Elles sont souvent confondues avec une PTI ; le frottis, l’histoire familiale et parfois la génétique aident à les distinguer."]];
+const EM=/vomi.*sang|sang.*vomi|selles? (noires?|sanglantes?)|ne s.arr[êe]te pas|saigne.*(depuis|toujours)|traumatisme cr|choc (à|a) la t[êe]te|confus|convuls|perte de connaissance|هيموغ|نزيف/i;
+function ask(q){
+ S.chat.push({u:q});
+ if(EM.test(q))S.chat.push({a:"⚠️ URGENCE possible. Appelez immédiatement le numéro d’urgence local (15 ou 112). Ne vous fiez pas à cet assistant dans cette situation.",e:1});
+ else{const k=KB.find(x=>x[0].test(q));S.chat.push({a:k?k[1]:"Je n’ai pas de réponse précise dans ma base locale. Reformulez avec un mot-clé (gène, VPM, test génétique, aspirine, règles…) ou posez la question à votre médecin."})}
+ S.chat=S.chat.slice(-30);save();render()}
+function botView(){
+ return `<h2>THROMBOGEN Assistant <span class="sim">${L("simulé","محاكاة")}</span></h2>
+ <div class="card lead"><small>${L("Réponses issues d’une petite base éducative locale, sans modèle d’IA ni envoi de données. Information éducative, pas un diagnostic.","إجابات من قاعدة محلية، ليست تشخيصا.")}</small></div>
+ <div class="card"><div class="chat" id="chat" aria-live="polite">${S.chat.map(m=>m.u?`<div class="m u">${esc(m.u)}</div>`:`<div class="m ${m.e?"e":"a"}">${esc(m.a)}</div>`).join("")||`<div class="m a">${L("Bonjour. Je peux expliquer les gènes, le VPM, les tests génétiques et la prévention.","")}</div>`}</div>
+ <div class="chips">${["Qu’est-ce que MYH9 ?","Que signifie un VPM élevé ?","À quoi sert un test génétique ?","Puis-je prendre de l’aspirine ?","Questions pour mon hématologue"].map(c=>`<button class="btn alt" data-chip="${esc(c)}">${c}</button>`).join("")}</div>
+ <div class="row" style="grid-template-columns:1fr auto;margin-top:8px"><input id="cq" placeholder="${L("Votre question","سؤالك")}" maxlength="200"><button class="btn" data-act="send">${L("Envoyer","إرسال")}</button></div></div>`}
+
+/* ---- Report ---- */
+function repView(){
+ const yes=Q.filter(q=>S.risk[q[0]]==="y"),labs=[...S.labs].sort((a,b)=>a.d>b.d?1:-1),st=symStats();
+ return `<h2 class="noprint">${L("Rapport pour mon hématologue","تقرير لطبيب الدم")}</h2>
+ <p class="noprint"><small>${L("Pour l’enregistrer en PDF : menu Export → PDF de cette page.","للحفظ كـ PDF: Export → PDF.")}</small></p>
+ <div class="card"><h2>THROMBOGEN AI – ${L("Synthèse patient","ملخص المريض")}</h2><p>${L("Généré le","أنشئ في")} ${today()} · <i>${L("Document éducatif auto-déclaré, non diagnostique.","وثيقة غير تشخيصية")}</i></p>
+ <h3>${L("Indicateurs déclarés","المؤشرات")}</h3><ul>${yes.map(q=>`<li>${q[1]}</li>`).join("")||"<li>—</li>"}</ul>
+ <h3>${L("Antécédents familiaux","التاريخ العائلي")}</h3><ul>${S.ped.map(p=>`<li>${esc(p.n)} (${RL[p.r]}) – ${ST[p.s]}${p.c?", confirmation génétique déclarée":""}</li>`).join("")||"<li>—</li>"}</ul>
+ <p><b>${L("Statut génétique","الوضع الوراثي")}:</b> ${({none:"Jamais discuté",disc:"À discuter",wait:"Test en cours",neg:"Aucune variante rapportée",pos:"Variante rapportée par le laboratoire"})[S.gt]}</p>
+ <h3>${L("Numérations","التعداد")}</h3><table><tr><th>Date</th><th>PLT</th><th>VPM</th><th>Hb</th><th>GB</th><th>Frottis</th></tr>${labs.map(l=>`<tr><td>${l.d}</td><td>${l.plt}</td><td>${l.mpv||"—"}</td><td>${l.hb||"—"}</td><td>${l.wbc||"—"}</td><td>${esc(l.sm)}</td></tr>`).join("")}</table>
+ <h3>${L("Saignements","النزف")}</h3><p>${st.c30} ${L("épisodes sur 30 jours (","")}${st.p30} ${L("les 30 jours précédents)","")}</p>
+ <ul>${[...S.sym].sort((a,b)=>a.d<b.d?1:-1).slice(0,10).map(s=>`<li>${s.d} – ${SY.find(x=>x[0]===s.t)[1]} (${s.v}/3) ${esc(s.n||"")}</li>`).join("")}</ul>
+ <h3>${L("Rendez-vous","المواعيد")}</h3><ul>${S.appt.map(a=>`<li>${a.d} – ${esc(a.t)}</li>`).join("")||"<li>—</li>"}</ul></div>
+ <p class="noprint"><button class="btn alt" data-act="reset">${L("Effacer toutes mes données","مسح بياناتي")}</button></p>`}
+
+function homeView(){
+ const st=symStats(),last=[...S.labs].sort((a,b)=>a.d<b.d?1:-1)[0];
+ const yes=Q.filter(q=>S.risk[q[0]]==="y").length;
+ return `<div class="card lead"><h1>${L("Reconnaître plus tôt les thrombopénies héréditaires","التعرف المبكر على نقص الصفائح الوراثي")}</h1><p>${L("Questionnaire explicable, suivi des plaquettes, génétique familiale et alertes : un outil d’aide à la décision, jamais un diagnostic.","")}</p></div>
+ <div class="row"><div class="card"><div class="hero-n">${yes}</div>${L("indicateurs de risque déclarés","مؤشرات")}</div><div class="card"><div class="hero-n">${last?last.plt:"—"}</div>${L("dernier PLT (G/L)","آخر عدد صفائح")}</div>
+ <div class="card"><div class="hero-n">${st.c30}</div>${L("saignements / 30 j","نزف/30 يوم")}</div><div class="card"><div class="hero-n">${S.ped.length}</div>${L("membres de la famille","أفراد العائلة")}</div></div>
+ ${st.worse?`<div class="lvl l2">${L("Vos saignements augmentent : voir Suivi.","")}</div>`:""}
+ <div class="card"><b>${L("Prototype","نموذج")}</b><ul><li>${L("Données stockées localement dans ce navigateur ; rien n’est envoyé.","")}</li><li>${L("Assistant simulé ; pas de modèle d’IA clinique validé ; pas d’analyse génétique réelle.","")}</li><li>${L("Import PDF non inclus : saisie manuelle des résultats.","")}</li></ul></div>`}
+
+const V={home:homeView,risk:riskView,lab:labView,gene:geneView,sym:symView,prev:prevView,warn:warnView,bot:botView,rep:repView};
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("#sub").textContent=L("Détection précoce · Suivi des thrombopénies familiales","الكشف المبكر ومتابعة نقص الصفائح العائلي");
+ $("#disc").textContent=L("Outil éducatif d’aide à la décision. Il ne pose aucun diagnostic. En cas de saignement grave, appelez les urgences.","أداة تثقيفية لا تشخص. في حالة النزف الشديد اتصل بالطوارئ.");
+ $("#lg").textContent=lang==="ar"?"FR":"AR";
+ $("#nav").innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?"on":""}"><svg viewBox="0 0 24 24"><path d="${ic[t[0]==="home"?"home":t[0]]}"/></svg>${L(t[1],t[2])}</button>`).join("");
+ $("#app").innerHTML=`<section>${V[tab]()}</section>`;
+ const c=$("#chat");if(c)c.scrollTop=c.scrollHeight}
+const val=id=>$("#"+id).value;
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="lg"){lang=lang==="ar"?"fr":"ar";save();return render()}
+ if(b.id==="th"){const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#1b0910";r.dataset.theme=d?"light":"dark";return}
+ if(b.dataset.tab){tab=b.dataset.tab;render();scrollTo(0,0);return}
+ if(b.dataset.chip)return ask(b.dataset.chip);
+ const a=b.dataset.act;if(!a)return;
+ if(a==="addlab"){if(!val("lp")||!val("ld"))return alert?0:0;S.labs.push({id:Date.now(),d:val("ld"),plt:val("lp"),mpv:val("lm"),hb:val("lh"),wbc:val("lw"),sm:val("ls")})}
+ if(a==="dellab")S.labs=S.labs.filter(x=>x.id!=b.dataset.id);
+ if(a==="addped"){if(!val("pn").trim())return;S.ped.push({n:val("pn").trim(),r:val("pr"),x:val("px"),s:val("ps"),c:$("#pc").checked})}
+ if(a==="delped")S.ped.splice(+b.dataset.i,1);
+ if(a==="addsym")S.sym.push({id:Date.now(),d:val("sd"),t:val("st"),v:+val("sv"),n:val("sn")});
+ if(a==="delsym")S.sym=S.sym.filter(x=>x.id!=b.dataset.id);
+ if(a==="addappt"){if(!val("ad")||!val("at").trim())return;S.appt.push({id:Date.now(),d:val("ad"),t:val("at").trim()})}
+ if(a==="delappt")S.appt=S.appt.filter(x=>x.id!=b.dataset.id);
+ if(a==="send"){const q=val("cq").trim();if(q)return ask(q);return}
+ if(a==="reset"){S={risk:{},labs:[],ped:[],sym:[],appt:[],gt:"none",chat:[]}}
+ save();render()});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.risk){S.risk[t.dataset.risk]=t.value;save();render()}
+ if(t.dataset.gt!==undefined){S.gt=t.value;save()}
+ if(t.dataset.w!==undefined){window.WS=window.WS||{};window.WS[t.dataset.w]=t.checked;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cq"){const q=e.target.value.trim();if(q)ask(q)}});
+render();
+</script>
+</body>
+</html>
